@@ -6,6 +6,7 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"strconv"
 	"time"
 
 	"github.com/SeaweedbrainCY/nhl-automation/configuration"
@@ -79,9 +80,9 @@ func goal(conf configuration.Conf) {
 	resp.Body.Close()
 }
 
-// polls every 5s until the game is over (max 5h)
+// polls every xs until the game is over (max 5h)
 func Watch(conf configuration.Conf) {
-	log.Printf("Watching the game. Update every 5s")
+	log.Printf("Watching the game. Update every %ss\n", strconv.Itoa(conf.CheckIntervalTimeSecond))
 	resp, err := http.Post(conf.GameStartWebhookURL, "application/json", nil)
 	if err != nil {
 		log.Println("webhook error:", err)
