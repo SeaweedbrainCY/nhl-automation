@@ -1,3 +1,3 @@
-# NHL Montreal Goal
+# NHL Event Automation
 
-Notify HomeAssistant of a goal of MTL in the NHL
+Simple stupid script to integrate NHL game events to existing automation
