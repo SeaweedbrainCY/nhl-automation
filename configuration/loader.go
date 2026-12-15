@@ -44,7 +44,7 @@ func LoadConf() Conf {
 	checkIntervalTimeSecondStr := os.Getenv("CHECK_INTERVAL_TIME_SECOND")
 	if checkIntervalTimeSecondStr != "" {
 		number, err := strconv.Atoi(checkIntervalTimeSecondStr)
-		if err != nil {
+		if err == nil {
 			checkIntervalTimeSecond = number
 		}
 	}
