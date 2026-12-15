@@ -9,4 +9,6 @@ FROM gcr.io/distroless/static AS runtime
 WORKDIR /app
 COPY --from=builder /app/main /app/main
 
+USER 65532:65532
+
 ENTRYPOINT ["/app/main"]
