@@ -30,11 +30,6 @@ func LoadConf() Conf {
 		log.Fatal("SHOUTRRR_NOTIFICATION_URL is empty.")
 	}
 
-	goWebhookToken := os.Getenv("GOWEBHOOK_TOKEN")
-	if goWebhookToken == "" {
-		log.Fatal("GOWEBHOOK_TOKEN is empty.")
-	}
-
 	teamAbbrName := os.Getenv("TEAM_ABBR_NAME")
 	if teamAbbrName == "" {
 		log.Fatal("TEAM_ABBR_NAME is empty.")
