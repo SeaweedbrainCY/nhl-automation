@@ -27,11 +27,16 @@ secrets:
   shoutrrrNotificationUrl: "discord://token@id"
 ```
 
-Install the chart from a local clone:
+Install the chart from GHCR:
 
 ```sh
-helm install nhl-automation ./charts/nhl-automation -n nhl --create-namespace -f my-values.yaml
+helm install nhl-automation oci://ghcr.io/seaweedbraincy/charts/nhl-automation \
+  --version 1.0.2 \
+  -n nhl --create-namespace \
+  -f my-values.yaml
 ```
+
+*(Or replace `oci://... --version ...` with `./charts/nhl-automation` to install from a local clone.)*
 
 ### 2. With an existing Kubernetes Secret (GitOps / ExternalSecrets)
 
@@ -44,7 +49,8 @@ If you manage secrets outside Helm, create a `Secret` containing these keys:
 Then reference it via `secrets.existingSecret`:
 
 ```sh
-helm install nhl-automation ./charts/nhl-automation \
+helm install nhl-automation oci://ghcr.io/seaweedbraincy/charts/nhl-automation \
+  --version 1.0.2 \
   -n nhl --create-namespace \
   --set config.teamAbbrName="MTL" \
   --set secrets.existingSecret="my-nhl-secrets"
@@ -54,7 +60,10 @@ helm install nhl-automation ./charts/nhl-automation \
 
 ```sh
 # Upgrade
-helm upgrade nhl-automation ./charts/nhl-automation -n nhl -f my-values.yaml
+helm upgrade nhl-automation oci://ghcr.io/seaweedbraincy/charts/nhl-automation \
+  --version 1.0.2 \
+  -n nhl \
+  -f my-values.yaml
 
 # Uninstall
 helm uninstall nhl-automation -n nhl
@@ -78,9 +87,9 @@ helm uninstall nhl-automation -n nhl
 | `secrets.goalWebhookUrl` | string | `""` | Webhook URL called when your team scores (required if `existingSecret` is empty). |
 | `secrets.shoutrrrNotificationUrl` | string | `""` | [Shoutrrr](https://shoutrrr.nickfedor.com) URL for error alerts (required if `existingSecret` is empty). |
 | `podAnnotations` | object | `{}` | Extra annotations added to the Pod. |
-| `podSecurityContext` | object | non-root (`65532`) | Pod-level security context. |
-| `securityContext` | object | read-only rootfs, drop `ALL` | Container-level security context. |
-| `resources` | object | `{}` | CPU/memory requests and limits. |
+| `podSecurityContext` | object | non-root (`65532`), `RuntimeDefault` seccomp | Pod-level security context. |
+| `securityContext` | object | read-only rootfs, drop `ALL`, `RuntimeDefault` seccomp | Container-level security context. |
+| `resources` | object | `10m`/`16Mi` req, `100m`/`64Mi` lim | CPU/memory requests and limits. |
 | `nodeSelector` | object | `{}` | Node labels for pod assignment. |
 | `tolerations` | list | `[]` | Tolerations for pod assignment. |
 | `affinity` | object | `{}` | Affinity rules for pod assignment. |
