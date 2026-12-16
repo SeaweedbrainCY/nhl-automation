@@ -29,7 +29,14 @@
 > Pinning the image to a version and SHA256 digest is recommended (e.g. `ghcr.io/seaweedbraincy/nhl-automation:1.0.2@sha256:0a65a1371fff4e4a366d547f94358693147291b3d4b18b13a4835f876a48ccfc`).
 > Available versions and digests are listed [in the GHCR registry](https://github.com/SeaweedbrainCY/nhl-automation/pkgs/container/nhl-automation).
 
-You can deploy nhl-automation easily using Docker Compose (see [docker-compose.example.yml](https://github.com/SeaweedbrainCY/nhl-automation/tree/main/docker-compose.example.yml)) or using helm (see [charts/nhl-automation](https://github.com/SeaweedbrainCY/nhl-automation/tree/main/charts/nhl-automation))
+### Docker 
+
+See [docker-compose.example.yml](https://github.com/SeaweedbrainCY/nhl-automation/tree/main/docker-compose.example.yml)
+
+### Helm charts
+
+
+See [charts/nhl-automation](https://github.com/SeaweedbrainCY/nhl-automation/tree/main/charts/nhl-automation)
 
 
 
