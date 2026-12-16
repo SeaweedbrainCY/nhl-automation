@@ -59,7 +59,7 @@ jobs:
         run: trivy fs --exit-code 1 --severity CRITICAL,HIGH --ignore-unfixed --quiet .
 
       - name: Run Trivy vulnerability scanner in config mode
-        run: trivy config --exit-code 1 --severity CRITICAL,HIGH --ignore-unfixed --quiet .
+        run: trivy config --exit-code 1 --severity CRITICAL,HIGH,MEDIUM  --quiet .
 
   poutine:
       runs-on: ubuntu-latest
