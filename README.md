@@ -29,90 +29,9 @@
 > Pinning the image to a version and SHA256 digest is recommended (e.g. `ghcr.io/seaweedbraincy/nhl-automation:1.0.2@sha256:0a65a1371fff4e4a366d547f94358693147291b3d4b18b13a4835f876a48ccfc`).
 > Available versions and digests are listed [in the GHCR registry](https://github.com/SeaweedbrainCY/nhl-automation/pkgs/container/nhl-automation).
 
-### Docker Compose (recommended)
+You can deploy nhl-automation easily using Docker Compose (see [docker-compose.example.yml](https://github.com/SeaweedbrainCY/nhl-automation/tree/main/docker-compose.example.yml)) or using helm (see [charts/nhl-automation](https://github.com/SeaweedbrainCY/nhl-automation/tree/main/charts/nhl-automation))
 
-```yaml
-services:
-  nhl-automation:
-    image: ghcr.io/seaweedbraincy/nhl-automation:latest
-    container_name: nhl-automation
-    restart: unless-stopped
-    environment:
-      TEAM_ABBR_NAME: "MTL"
-      CHECK_INTERVAL_TIME_SECOND: "10"
-      GAME_START_WEBHOOK_URL: "http://homeassistant.local:8123/api/webhook/aaaa"
-      GOAL_WEBHOOK_URL: "http://homeassistant.local:8123/api/webhook/bbbb"
-      SHOUTRRR_NOTIFICATION_URL: "discord://token@id"
-```
 
-### Docker CLI
-
-```sh
-docker run -d \
-  --name nhl-automation \
-  --restart unless-stopped \
-  -e TEAM_ABBR_NAME="MTL" \
-  -e CHECK_INTERVAL_TIME_SECOND="10" \
-  -e GAME_START_WEBHOOK_URL="http://homeassistant.local:8123/api/webhook/aaaa" \
-  -e GOAL_WEBHOOK_URL="http://homeassistant.local:8123/api/webhook/bbbb" \
-  -e SHOUTRRR_NOTIFICATION_URL="discord://token@id" \
-  ghcr.io/seaweedbraincy/nhl-automation:latest
-```
-
-### Kubernetes
-
-Keep `replicas: 1` so webhooks aren't triggered multiple times per event.
-
-```yaml
-apiVersion: v1
-kind: Secret
-metadata:
-  name: nhl-automation-secrets
-type: Opaque
-stringData:
-  GAME_START_WEBHOOK_URL: "http://homeassistant.local:8123/api/webhook/aaaa"
-  GOAL_WEBHOOK_URL: "http://homeassistant.local:8123/api/webhook/bbbb"
-  SHOUTRRR_NOTIFICATION_URL: "discord://token@id"
----
-apiVersion: apps/v1
-kind: Deployment
-metadata:
-  name: nhl-automation
-  labels:
-    app: nhl-automation
-spec:
-  replicas: 1
-  strategy:
-    type: Recreate
-  selector:
-    matchLabels:
-      app: nhl-automation
-  template:
-    metadata:
-      labels:
-        app: nhl-automation
-    spec:
-      securityContext:
-        runAsNonRoot: true
-        runAsUser: 65532
-        runAsGroup: 65532
-      containers:
-        - name: nhl-automation
-          image: ghcr.io/seaweedbraincy/nhl-automation:latest
-          securityContext:
-            allowPrivilegeEscalation: false
-            readOnlyRootFilesystem: true
-            capabilities:
-              drop: ["ALL"]
-          env:
-            - name: TEAM_ABBR_NAME
-              value: "MTL"
-            - name: CHECK_INTERVAL_TIME_SECOND
-              value: "10"
-          envFrom:
-            - secretRef:
-                name: nhl-automation-secrets
-```
 
 ## Configuration
 
