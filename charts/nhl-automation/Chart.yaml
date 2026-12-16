@@ -1,0 +1,13 @@
+apiVersion: v2
+name: nhl-automation
+description: Trigger smart home webhooks on NHL game events for a watched team.
+type: application
+
+version: 0.1.0
+
+appVersion: "1.0.2"
+
+home: https://github.com/SeaweedbrainCY/nhl-automation
+sources:
+  - https://github.com/SeaweedbrainCY/nhl-automation
+icon: https://raw.githubusercontent.com/SeaweedbrainCY/nhl-automation/refs/heads/main/docs/img/nhl-automation-logo.png

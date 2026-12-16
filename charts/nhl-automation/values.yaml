@@ -1,0 +1,55 @@
+image:
+  repository: ghcr.io/seaweedbraincy/nhl-automation
+  pullPolicy: IfNotPresent
+  # Overrides the image tag (defaults to Chart.appVersion when empty)
+  tag: ""
+  # Optional SHA256 digest to pin the image (e.g. "sha256:0a65a1371fff...")
+  digest: ""
+
+imagePullSecrets: []
+nameOverride: ""
+fullnameOverride: ""
+
+config:
+  # 3-letter NHL team abbreviation (e.g. MTL, TOR, BOS, EDM)
+  teamAbbrName: "MTL"
+  # Seconds between NHL API requests during a live game (5-10s minimum recommended)
+  checkIntervalSeconds: 10
+
+secrets:
+  # Name of an existing Kubernetes Secret containing:
+  # GAME_START_WEBHOOK_URL, GOAL_WEBHOOK_URL, and SHOUTRRR_NOTIFICATION_URL.
+  # When set, this chart will not create a Secret resource.
+  existingSecret: ""
+
+  # Used only when existingSecret is empty:
+  gameStartWebhookUrl: ""
+  goalWebhookUrl: ""
+  shoutrrrNotificationUrl: ""
+
+podAnnotations: {}
+
+podSecurityContext:
+  runAsNonRoot: true
+  runAsUser: 65532
+  runAsGroup: 65532
+
+securityContext:
+  allowPrivilegeEscalation: false
+  readOnlyRootFilesystem: true
+  capabilities:
+    drop:
+      - ALL
+
+resources: {}
+  # requests:
+  #   cpu: 10m
+  #   memory: 16Mi
+  # limits:
+  #   memory: 64Mi
+
+nodeSelector: {}
+
+tolerations: []
+
+affinity: {}

@@ -1,0 +1,7 @@
+NHL Automation has been deployed!
+
+  Watched Team:  {{ .Values.config.teamAbbrName }}
+  Poll Interval: {{ .Values.config.checkIntervalSeconds }}s
+
+Check the logs with:
+  kubectl logs -n {{ .Release.Namespace }} -l "app.kubernetes.io/name={{ include "nhl-automation.name" . }},app.kubernetes.io/instance={{ .Release.Name }}" -f
