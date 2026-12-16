@@ -9,7 +9,11 @@ on:
 
 jobs:
   security_scan:
-    uses: ./scan.yml
+    permissions:
+        security-events: write
+        contents: read
+    uses: ./.github/workflows/scan.yml
+    name: Security scans
 
   build-and-push:
     runs-on: ubuntu-latest
