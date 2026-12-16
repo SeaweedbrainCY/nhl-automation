@@ -13,8 +13,9 @@ import (
 var Version = "dev" // Will be set during build time
 
 func main() {
-	fmt.Println("Starting NHL MTL Goal notification - Version:", Version)
+	fmt.Println("Starting NHL automation - Version:", Version)
 	conf := configuration.LoadConf()
+	fmt.Printf("Watching %s team\n", conf.TeamAbbrName)
 	for {
 		game, err := gameWatcher.FindGame(conf)
 		if err != nil {
@@ -26,7 +27,7 @@ func main() {
 
 		// no game today, or already finished: check again in 1h
 		if game == nil || game.IsOver() {
-			log.Println("Game is over or doesn't exist. Checking again in 1h.")
+			log.Println("No game today or game is already over. Checking again in 1h.")
 			time.Sleep(time.Hour)
 			continue
 		}
